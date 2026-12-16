@@ -455,31 +455,145 @@ section.dark .sub,section.dark .note{color:#a9c3e6}
 </div>
 <p class="note">예시 데이터입니다. 앱이 보내는 항목 이름이 그대로 시트의 열 제목이 되므로, 앱마다 열을 미리 만들 필요가 없습니다.</p>
 
-<div class="grid2" style="margin-top:28px">
-<div>
-<h3>설정 순서 (약 10분)</h3>
+<style>
+.lab{margin-top:40px}
+.lab>h3{font-size:24px}
+.stage{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:14px;margin-top:28px}
+.stage>i{width:44px;height:44px;border-radius:50%;background:var(--ink);color:var(--bg);font:700 18px/44px "Space Grotesk",Pretendard;text-align:center;font-style:normal}
+.stage h4{font-size:20px;margin:6px 0 4px;font-family:"Space Grotesk",Pretendard}
+.stage .min{color:var(--acc);font-weight:700;font-size:14px;margin-left:6px}
+@media(max-width:600px){.stage{grid-template-columns:minmax(0,1fr)}}
+.perm{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.perm div{background:var(--pan);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:14px}
+.perm b{display:block;font-size:15px}
+@media(max-width:760px){.perm{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tester{background:var(--deep);color:#e6eff9;border-radius:16px;padding:18px 20px;margin-top:12px}
+.tester label{display:block;font-weight:700;font-size:14px;margin-top:10px}
+.tester input{width:100%;font-size:16px;padding:11px 12px;border-radius:10px;border:1px solid #2b4778;background:#0b1a36;color:#e6eff9;min-height:44px;margin-top:4px}
+.tester .row{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.tester button{min-height:44px;padding:0 16px;border-radius:10px;border:0;font-weight:700;background:#e6eff9;color:#13284d}
+.tester button.go{background:var(--acc);color:#fff}
+.tester pre{background:#0b1a36;border-radius:10px;padding:12px;margin:12px 0 0;font-size:13px;white-space:pre-wrap;color:#a9c3e6;min-height:3em}
+.demo{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:20px;align-items:start;margin-top:12px}
+@media(max-width:760px){.demo{grid-template-columns:minmax(0,1fr)}}
+.phone{background:#13284d;border-radius:34px;padding:14px;max-width:300px}
+.screen{background:#e6eff9;border-radius:24px;padding:18px 16px;color:#13284d}
+.screen h5{font-size:19px;margin:0 0 2px}
+.screen p{font-size:13px;color:#45597a;margin:0 0 8px}
+.screen label{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
+.screen input,.screen textarea{width:100%;font:inherit;font-size:16px;padding:9px 10px;border:1px solid #c3d6ee;border-radius:10px;background:#fff;color:#13284d}
+.screen textarea{min-height:52px;resize:none}
+.lv5{display:flex;gap:5px}.lv5 button{flex:1;min-height:40px;border-radius:9px;border:1px solid #c3d6ee;background:#fff;color:#13284d;font-weight:700}
+.lv5 button.on{background:#2a8a44;color:#fff;border-color:#2a8a44}
+.screen .send{width:100%;margin-top:14px;min-height:46px;border:0;border-radius:12px;background:#2a8a44;color:#fff;font-weight:700;font-size:16px}
+.screen .dm{font-size:13px;font-weight:700;text-align:center;min-height:1.3em;margin:8px 0 0}
+.sheet td.lowr{background:#c2571a2e;font-weight:700}
+.tbl2{width:100%;border-collapse:collapse;font-size:15px;background:var(--pan);border-radius:12px;overflow:hidden}
+.tbl2 th,.tbl2 td{padding:10px 12px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl2 th{background:var(--deep);color:#e6eff9;border:0}
+.tbl2 code{background:var(--soft);padding:1px 6px;border-radius:5px;font-size:14px}
+</style>
+<div class="lab">
+<h3>따라 하기: 수업 마무리 출구카드 (약 30분)</h3>
+<p class="note">학생이 수업 끝에 “배운 것 한 줄, 어려웠던 점, 이해도”를 휴대폰으로 내면 시트에 쌓이고, 교사는 이해도가 낮은 학생과 자주 나온 질문을 바로 확인합니다. 네 단계로 진행합니다.</p>
+
+<div class="stage"><i>1</i><div>
+<h4>기록 수집기 만들기<span class="min">10분</span></h4>
 <ol class="steps">
-<li>새 구글 시트 만들기 → <b>확장 프로그램 → Apps Script</b></li>
-<li>오른쪽 <b>기록 수집기 코드</b>를 통째로 붙여넣고 저장</li>
-<li><b>배포 → 새 배포 → 유형: 웹 앱</b>, 실행: <b>나</b>, 액세스: <b>모든 사용자</b> → 권한 승인</li>
-<li>웹 앱 URL 복사 → 브라우저 주소창에 붙여넣어 “작동 중” 메시지 확인</li>
-<li>캔버스 대화창에 아래 <b>제출 기능 추가 프롬프트</b>를 넣고, URL 자리에 붙여넣기</li>
-<li>GitHub Pages에 올린 주소에서 제출 → 시트에 한 줄이 생기면 성공</li>
+<li>drive.google.com → <b>새로 만들기 → Google 스프레드시트</b>, 이름은 <code>수업기록</code></li>
+<li>시트 메뉴 <b>확장 프로그램 → Apps Script</b> → 기존 내용을 지우고 아래 <b>기록 수집기 코드</b> 붙여넣기 → 저장(디스크 아이콘)</li>
+<li>오른쪽 위 <b>배포 → 새 배포</b> → 톱니바퀴에서 <b>웹 앱</b> 선택</li>
+<li>다음 사용자 인증 정보로 실행: <b>나</b> / 액세스 권한: <b>모든 사용자</b> → 배포</li>
+<li>권한 승인 화면을 아래 순서대로 통과 → 끝에 나오는 <b>웹 앱 URL</b>(…/exec) 복사</li>
 </ol>
-<p class="note">캔버스 미리보기 안에서는 외부 전송이 막힐 수 있습니다. 3단계처럼 GitHub Pages에 올린 주소에서 시험하세요. 앱스스크립트 코드를 고친 뒤에는 <b>배포 관리 → 수정 → 새 버전</b>으로 다시 배포해야 반영됩니다.</p>
+<div class="perm">
+<div><b>① 액세스 승인</b>파란 버튼 누르기</div>
+<div><b>② 계정 선택</b>내 구글 계정</div>
+<div><b>③ 확인되지 않은 앱</b>왼쪽 아래 <b>고급</b> → <b>(안전하지 않음)으로 이동</b></div>
+<div><b>④ 허용</b>내가 만든 코드라 괜찮음</div>
 </div>
-<div>
-<h3>기록 수집기 코드 (Code.gs)</h3>
+<p class="note">③번 경고는 “구글이 심사하지 않은 개인 코드”라는 뜻이며, 내가 직접 붙여넣은 코드라면 정상입니다. 학교 계정에서 막히면 개인 구글 계정으로 진행하세요.</p>
 <div id="gsP"></div>
-</div>
-</div>
+</div></div>
 
-<h3 style="margin-top:32px">캔버스 앱에 제출 기능 추가하기</h3>
-<p class="note">1단계에서 만든 앱의 대화창에 이어서 넣습니다. 간단형으로도 되고, 세밀형은 보낼 항목과 실패 처리까지 정해 줍니다.</p>
+<div class="stage"><i>2</i><div>
+<h4>연결 테스트<span class="min">3분</span></h4>
+<p class="note">앱을 만들기 전에 주소가 제대로 동작하는지 먼저 확인합니다. 복사한 웹 앱 URL을 넣고 두 버튼을 차례로 눌러 보세요. 시트에 <b>연결테스트</b> 탭과 한 줄이 생기면 성공입니다.</p>
+<div class="tester">
+<label for="tUrl">웹 앱 URL (…/exec)</label><input id="tUrl" type="url" placeholder="https://script.google.com/macros/s/…/exec">
+<div class="row"><button type="button" id="tGet">작동 확인</button><button type="button" class="go" id="tPost">테스트 기록 보내기</button></div>
+<pre id="tOut">결과가 여기에 표시됩니다.</pre>
+</div>
+<p class="note">이 Claude 미리보기에서는 외부 연결이 막혀 있습니다. GitHub Pages에 올린 연수 페이지에서 시험하세요. 주소가 <code>/dev</code>로 끝나면 테스트용이니 <code>/exec</code> 주소를 쓰세요.</p>
+</div></div>
+
+<div class="stage"><i>3</i><div>
+<h4>출구카드 앱 연결<span class="min">12분</span></h4>
+<p class="note">왼쪽은 학생이 보게 될 화면입니다. 2단계에 주소를 넣었다면 여기서 제출할 때 실제로 시트에 기록되고, 주소가 없으면 오른쪽 예시 시트에만 추가됩니다.</p>
+<div class="demo">
+<div class="phone"><div class="screen">
+<h5>오늘 수업 출구카드</h5><p>1분이면 끝나요. 솔직하게 적어 주세요.</p>
+<label for="dSid">학번 (5자리)</label><input id="dSid" inputmode="numeric" maxlength="5" placeholder="10203">
+<label for="dLearn">오늘 배운 것 한 줄</label><textarea id="dLearn"></textarea>
+<label for="dHard">어려웠던 점·질문</label><textarea id="dHard" placeholder="없으면 비워도 돼요"></textarea>
+<label>이해도</label><div class="lv5" id="dLv"></div>
+<button type="button" class="send" id="dSend">제출하기</button><p class="dm" id="dMsg"></p>
+</div></div>
+<div>
+<div class="sheet scroll"><div class="bar"><span>수업기록 · 출구카드 시트</span><span id="dMode">예시 모드</span></div>
+<table><thead><tr><th>제출시각</th><th>학번</th><th>배운것</th><th>어려운점</th><th>이해도</th></tr></thead><tbody id="dRows">
+<tr><td>12-16 10:48</td><td>10203</td><td>공유결합은 전자를 나눠 가진다</td><td>이중결합 그리기</td><td>4</td></tr>
+<tr><td>12-16 10:48</td><td>10211</td><td>이온결합과 공유결합 차이</td><td>전자점식이 헷갈림</td><td class="lowr">2</td></tr>
+</tbody></table></div>
+<p class="note">예시 데이터입니다. 이해도 2 이하는 4단계의 조건부 서식처럼 주황으로 표시했습니다.</p>
+<h4 style="margin-top:18px">방법 ① 완성 코드를 그대로 쓰기</h4>
+<p class="note">아래 코드를 메모장에 붙여넣고 <code>SHEET_URL</code>만 내 주소로 바꿔 <b>index.html</b>로 저장 → 새 GitHub 저장소에 올리고 Pages 켜기 → 주소를 QR로 학생에게.</p>
+</div>
+</div>
+<div id="exP"></div>
+<h4 style="margin-top:22px">방법 ② 캔버스로 직접 만들기</h4>
+<p class="note">이미 만든 앱에 제출 기능을 붙이거나, 출구카드를 새로 만들 때. 세밀형은 보낼 항목과 실패 처리까지 정해 줍니다.</p>
 <div class="grid2" id="subP"></div>
+</div></div>
 
-<h3 style="margin-top:32px">이런 기록을 모을 수 있어요</h3>
-<div class="uses" id="useP"></div>
+<div class="stage"><i>4</i><div>
+<h4>시트에서 확인하고 수업에 쓰기<span class="min">5분</span></h4>
+<div class="grid2">
+<div class="card"><h3>이해도 낮은 학생 표시</h3>
+<ol class="note" style="padding-left:18px;margin:0">
+<li>출구카드 탭에서 이해도 열(예: E열) 전체 선택</li>
+<li><b>서식 → 조건부 서식</b> → 형식 규칙: <b>맞춤 수식</b></li>
+<li>아래 수식 입력, 채우기 색은 주황 → 완료</li></ol>
+<div id="cfP"></div>
+<p class="note">열 순서는 앱이 보낸 항목 순서를 따릅니다. 이해도가 다른 열에 있으면 <code>$E</code>를 그 열 문자로 바꾸세요.</p></div>
+<div class="card"><h3>질문 모아 다음 수업 열기</h3>
+<p class="note">어려운점 열을 복사해 Gemini에 붙여넣습니다. 학번 열은 빼고 복사하세요.</p>
+<div id="aiP"></div>
+<p class="note">다음 수업 첫 5분을 “지난 시간 여러분의 질문”으로 시작하면 학생들이 출구카드를 성실히 씁니다.</p></div>
+</div>
+</div></div>
+</div>
+
+<h3 style="margin-top:40px">같은 수집기로 만드는 다른 예시</h3>
+<p class="note">기록 수집기 코드는 그대로 두고, 앱이 보내는 <code>sheet</code> 이름과 항목만 바꾸면 됩니다. 탭이 자동으로 나뉩니다.</p>
+<div class="uses" id="useP" style="grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))"></div>
+
+<h3 style="margin-top:40px">프롬프트로 앱스스크립트 웹앱 통째로 만들기</h3>
+<p class="note">위에서는 만들어 둔 수집기에 앱을 연결했습니다. 이번에는 <b>시트에 저장하고, 다시 불러와 보여 주는 앱</b>을 AI에게 처음부터 맡깁니다. AI가 <code>Code.gs</code>(앱스스크립트)와 <code>index.html</code>(화면) 두 파일을 함께 만들어 줍니다.</p>
+<div class="ladder">
+<div><b>① 간단형으로 만들기</b>세 줄 프롬프트로 두 파일 받기</div>
+<div><b>② 붙여넣고 배포</b>Code.gs는 시트의 Apps Script에, index.html은 GitHub에</div>
+<div><b>③ 세밀형과 비교</b>새 대화에서 세밀형으로 다시 만들어 차이 보기</div>
+</div>
+<div class="lv">
+<div class="s"><h3>간단형 = 세 줄</h3><ul><li>구글 시트에 저장되는 <code>무엇</code>을 만들어줘</li><li>핵심 기능 한두 개</li><li>두 파일로 + 배포 방법 + 완성도 한 줄</li></ul></div>
+<div class="d"><h3>세밀형 = 간단형 + 내가 정한 것들</h3><ul><li>학생 화면과 교사 화면에서 할 일</li><li>시트 열 이름, 입력 확인, 중복·실패 처리</li><li>기술 조건: doPost 저장, doGet 목록, LockService, text/plain 전송</li></ul></div>
+</div>
+<div class="gal" id="asP"></div>
+<p class="note" style="margin-top:12px">한 주소로 끝내고 싶다면 프롬프트에 “앱스스크립트 HtmlService로 화면까지 한 프로젝트에 넣어줘”를 덧붙이세요. GitHub 없이 웹 앱 주소 하나로 열립니다. 교사 코드로 가린 화면은 간단한 잠금일 뿐이니 민감한 정보는 넣지 마세요.</p>
+
+<h3 style="margin-top:40px">안 될 때 확인할 것</h3>
+<div class="scroll"><table class="tbl2 stack"><thead><tr><th>증상</th><th>원인</th><th>해결</th></tr></thead><tbody id="gsTr"></tbody></table></div>
 
 <div class="grid2" style="margin-top:28px">
 <div class="card"><h3>코드가 하는 일 (원리 이해용)</h3><p class="note">AI가 앱에 넣어 주는 전송 코드는 대략 이런 모양입니다. 직접 붙여넣을 필요는 없습니다.</p><div id="jsP"></div></div>
@@ -783,14 +897,19 @@ const ERR=`Vercel 배포 중 아래 에러가 났어.
 const GS="// 학생 활동 기록 수집기 — 구글 시트 > 확장 프로그램 > Apps Script에 붙여넣기\n// 앱이 보낸 항목 이름이 그대로 열 제목이 됩니다. sheet 항목으로 시트(탭)를 나눌 수 있습니다.\nfunction doPost(e) {\n  const lock = LockService.getScriptLock();\n  lock.waitLock(10000);\n  try {\n    const d = JSON.parse(e.postData.contents);\n    const ss = SpreadsheetApp.getActiveSpreadsheet();\n    const name = String(d.sheet || '활동기록').slice(0, 30);\n    delete d.sheet;\n    const s = ss.getSheetByName(name) || ss.insertSheet(name);\n    let head = s.getLastRow() ? s.getRange(1, 1, 1, s.getLastColumn()).getValues()[0] : [];\n    if (!head.length) { head = ['제출시각']; s.appendRow(head); s.setFrozenRows(1); }\n    Object.keys(d).forEach(k => {\n      if (head.indexOf(k) < 0) { head.push(k); s.getRange(1, head.length).setValue(k); }\n    });\n    const row = head.map(h => h === '제출시각' ? new Date() : clean_(d[h]));\n    s.appendRow(row);\n    return out_({ ok: true });\n  } catch (err) {\n    return out_({ ok: false, error: String(err) });\n  } finally {\n    lock.releaseLock();\n  }\n}\n\n// 주소창에서 열면 작동 확인 메시지\nfunction doGet() {\n  return out_({ ok: true, msg: '기록 수집기가 작동 중입니다' });\n}\n\n// 값 정리: 목록은 글자로, 수식처럼 보이는 글자는 그대로 글자로 저장\nfunction clean_(v) {\n  if (v === undefined || v === null) return '';\n  if (typeof v === 'object') v = JSON.stringify(v);\n  if (typeof v === 'string' && /^[=+\\-@]/.test(v)) v = \"'\" + v;\n  return v;\n}\n\nfunction out_(o) {\n  return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON);\n}";
 const JSX="const SHEET_URL = '여기에 웹 앱 주소';\n\nfunction sendResult(data) {\n  return fetch(SHEET_URL, {\n    method: 'POST',\n    headers: { 'Content-Type': 'text/plain;charset=utf-8' },  // 앱스스크립트용 필수 설정\n    body: JSON.stringify(data)\n  }).then(r => r.json());\n}\n\n// 예: 퀴즈를 마쳤을 때\nsendResult({ sheet: '퀴즈', 학번: '10203', 이름: '김하늘', 점수: 9, 틀린문항: '4' })\n  .then(res => alert(res.ok ? '제출 완료!' : '제출 실패'));";
 const SUB=[["간단형", "이 앱에 결과 제출 기능을 추가해줘.\n학생이 학번을 입력하고 활동을 마치면 제출 버튼으로 결과를 아래 주소에 보내.\n주소: [웹 앱 URL]"], ["세밀형", "이 앱에 결과 제출 기능을 추가해줘. 기존 기능은 바꾸지 마.\n- 시작 화면에서 학번(5자리)과 이름 입력, 비어 있으면 시작 불가\n- 활동이 끝나면 결과 화면에 [제출하기] 버튼\n- 보낼 항목: sheet는 \"[시트이름]\", 학번, 이름, [점수, 틀린 문항, 소감 등]\n- 보내는 방법: fetch POST, Content-Type은 text/plain;charset=utf-8, body는 JSON 문자열\n- 응답이 {ok:true}면 \"제출 완료\" 표시 후 버튼 비활성화, 실패하면 [다시 보내기] 버튼\n- 중복 제출을 막기 위해 제출 중에는 버튼을 잠가줘\n주소: [웹 앱 URL]"]];
-const USE=[["골든벨 퀴즈 점수", "시트: 퀴즈", "sheet는 \"퀴즈\"로 하고 학번, 점수, 틀린 문항 번호를 보내줘."], ["수업 마무리 출구카드", "시트: 출구카드", "수업 마무리 출구카드 앱을 만들어줘. 학번, 오늘 배운 것 한 줄, 어려웠던 점, 이해도(1~5)를 입력하고 제출하면 아래 주소로 보내. sheet는 \"출구카드\".\n수업에서 바로 쓸 수 있을 만큼 완성도 있게 만들어줘.\n주소: [웹 앱 URL]"], ["프로젝트 자기평가", "시트: 자기평가", "모둠 프로젝트 자기평가 앱을 만들어줘. 학번, 내가 맡은 역할, 기여도(1~5), 잘한 점, 아쉬운 점을 입력해 제출하면 아래 주소로 보내. sheet는 \"자기평가\".\n휴대폰에서 쓰기 좋게, 완성도 있게 만들어줘.\n주소: [웹 앱 URL]"]];
+const USE=[["골든벨 퀴즈 점수", "시트: 퀴즈", "1단계에서 만든 퀴즈 앱 대화창에 이어서:\n결과 화면에 학번 입력칸과 [결과 제출] 버튼을 추가해줘. 누르면 아래 주소로 fetch POST(Content-Type: text/plain;charset=utf-8)로 보내. body는 JSON: sheet는 \"퀴즈\", 학번, 점수, 틀린문항(번호를 쉼표로). 응답이 {ok:true}면 \"제출 완료\".\n주소: [웹 앱 URL]"], ["모둠 프로젝트 자기평가", "시트: 자기평가", "모둠 프로젝트 자기평가 앱을 만들어줘. 학번, 모둠, 내가 맡은 역할, 기여도(1~5), 잘한 점, 아쉬운 점을 입력해 제출하면 아래 주소로 보내. sheet는 \"자기평가\". 보내는 방법은 fetch POST, Content-Type은 text/plain;charset=utf-8, body는 JSON.\n휴대폰에서 쓰기 좋게, 완성도 있게 만들어줘.\n주소: [웹 앱 URL]"], ["수업 중 익명 질문함", "시트: 질문함", "수업 중 익명 질문함 앱을 만들어줘. 이름·학번 없이 질문만 입력해 보내고, 보낸 뒤 입력칸이 비워져 또 보낼 수 있게. sheet는 \"질문함\", 항목은 질문, 단원. 보내는 방법은 fetch POST, Content-Type은 text/plain;charset=utf-8, body는 JSON.\n교실에서 QR로 바로 쓸 수 있게 완성도 있게 만들어줘.\n주소: [웹 앱 URL]"], ["모둠 실험 측정값 모으기", "시트: 측정값", "과학 실험 측정값 입력 앱을 만들어줘. 모둠 번호, 측정 횟수(1~3), 온도(℃), 시간(초)을 입력해 보내면 아래 주소로 저장. sheet는 \"측정값\". 숫자가 아니면 제출 막기. 보내는 방법은 fetch POST, Content-Type은 text/plain;charset=utf-8, body는 JSON.\n완성도 있게 만들어줘.\n주소: [웹 앱 URL]"]];
+const AS=[{"c": "수업용", "t": "출구카드 + 교사 결과 보기", "w": "학생은 1분 제출, 교사는 이해도 평균과 질문 목록을 바로 확인", "s": "구글 시트에 저장되는 수업 마무리 출구카드 웹앱을 만들어줘.\n학생은 학번, 배운 것, 어려운 점, 이해도(1~5)를 내고, 교사는 결과를 모아 볼 수 있게.\n앱스스크립트(Code.gs)와 화면(index.html) 코드를 따로 주고, 배포하는 방법도 순서대로 알려줘.\n수업에서 바로 쓸 수 있을 만큼 완성도 있게, 세련된 디자인으로 만들어줘.", "p": "구글 시트에 저장되는 수업 마무리 출구카드 웹앱을 만들어줘.\n[학생 화면]\n- 학번(5자리), 오늘 배운 것 한 줄, 어려웠던 점, 이해도(1~5 버튼) 입력 → 제출\n- 학번 형식이 틀리거나 빈칸이면 제출 막기, 제출 뒤 \"제출 완료\" 화면\n[교사 화면]\n- 주소 끝에 #teacher, 교사 코드 입력 후 보기\n- 오늘 제출 인원, 이해도 평균, 이해도 분포 막대, 이해도 2 이하 학생 강조\n- 어려웠던 점 목록(최신순), 15초마다 자동 새로고침\n[시트 열] 제출시각, 학번, 배운것, 어려운점, 이해도\n\n[만드는 방식]\n- 파일 두 개로 나눠줘: Code.gs(구글 시트에 붙일 앱스스크립트), index.html(GitHub Pages에 올릴 화면)\n- Code.gs: 시트 탭이 없으면 만들고 첫 줄 열 제목 자동 생성, doPost로 저장, doGet으로 목록 반환, LockService로 동시 저장 충돌 방지, 응답은 JSON\n- index.html: fetch로 호출, POST의 Content-Type은 text/plain;charset=utf-8, 맨 위 SHEET_URL 상수 한 줄로 주소 관리\n- 제출 중에는 버튼 잠그기, 실패하면 다시 보내기 버튼\n- 마지막에 처음 쓰는 교사를 위한 순서 설명: 시트 만들기 → Apps Script에 붙여넣기 → 웹 앱 배포(실행: 나, 액세스: 모든 사용자) → 주소를 SHEET_URL에 넣기 → GitHub Pages\n- 모든 화면 문구는 한국어, 휴대폰에서 쓰기 좋게, 완성도 있게"}, {"c": "수업용", "t": "실시간 익명 질문 게시판", "w": "올린 질문이 모두의 화면에 뜨고, 공감 수 많은 순으로 정렬", "s": "구글 시트에 저장되는 수업용 익명 질문 게시판 웹앱을 만들어줘.\n학생이 질문을 올리면 목록에 나타나고, 다른 학생이 공감을 누를 수 있게.\n앱스스크립트(Code.gs)와 화면(index.html) 코드를 따로 주고, 배포하는 방법도 순서대로 알려줘.\n수업에서 바로 쓸 수 있을 만큼 완성도 있게, 세련된 디자인으로 만들어줘.", "p": "구글 시트에 저장되는 수업용 익명 질문 게시판 웹앱을 만들어줘.\n[학생 화면]\n- 이름 없이 질문만 입력(최대 100자) → 올리기, 올린 뒤 입력칸 비우기\n- 질문 목록 카드: 질문, 올린 시각, 공감 수, [공감] 버튼(한 기기에서 질문당 한 번)\n- 공감 많은 순 / 최신순 전환, 10초마다 자동 새로고침\n[교사 화면]\n- #teacher + 교사 코드: 질문마다 [답변 완료] 표시, 부적절한 질문 숨기기\n[시트 열] id, 올린시각, 질문, 공감수, 상태(보임/숨김/답변완료)\n- 공감·상태 변경은 doPost에 action 값(add, like, hide, done)을 보내 같은 줄을 고치는 방식으로\n\n[만드는 방식]\n- 파일 두 개로 나눠줘: Code.gs(구글 시트에 붙일 앱스스크립트), index.html(GitHub Pages에 올릴 화면)\n- Code.gs: 시트 탭이 없으면 만들고 첫 줄 열 제목 자동 생성, doPost로 저장, doGet으로 목록 반환, LockService로 동시 저장 충돌 방지, 응답은 JSON\n- index.html: fetch로 호출, POST의 Content-Type은 text/plain;charset=utf-8, 맨 위 SHEET_URL 상수 한 줄로 주소 관리\n- 제출 중에는 버튼 잠그기, 실패하면 다시 보내기 버튼\n- 마지막에 처음 쓰는 교사를 위한 순서 설명: 시트 만들기 → Apps Script에 붙여넣기 → 웹 앱 배포(실행: 나, 액세스: 모든 사용자) → 주소를 SHEET_URL에 넣기 → GitHub Pages\n- 모든 화면 문구는 한국어, 휴대폰에서 쓰기 좋게, 완성도 있게"}, {"c": "수업용", "t": "학급 투표 실시간 그래프", "w": "투표하는 순간 막대그래프가 자라나는 교실 TV용 화면", "s": "구글 시트에 저장되는 학급 투표 웹앱을 만들어줘.\n학생은 휴대폰으로 한 번 투표하고, 교실 TV 화면에 결과 막대그래프가 실시간으로 바뀌게.\n앱스스크립트(Code.gs)와 화면(index.html) 코드를 따로 주고, 배포하는 방법도 순서대로 알려줘.\n수업에서 바로 쓸 수 있을 만큼 완성도 있게, 세련된 디자인으로 만들어줘.", "p": "구글 시트에 저장되는 학급 투표 웹앱을 만들어줘.\n[학생 화면]\n- 질문과 보기 4개(코드 맨 위 배열에서 교사가 수정), 학번 입력 후 하나 선택 → 투표\n- 같은 학번은 한 번만(두 번째부터는 \"이미 투표했어요\"), 투표 뒤 결과 화면으로 이동\n[결과 화면] 주소 끝 #result\n- 교실 TV용 큰 막대그래프, 보기별 표 수와 비율, 총 투표 수, 5초마다 갱신, 막대가 자라는 애니메이션\n[시트 열] 투표시각, 학번, 선택\n- 중복 확인은 Code.gs에서 학번으로 검사\n\n[만드는 방식]\n- 파일 두 개로 나눠줘: Code.gs(구글 시트에 붙일 앱스스크립트), index.html(GitHub Pages에 올릴 화면)\n- Code.gs: 시트 탭이 없으면 만들고 첫 줄 열 제목 자동 생성, doPost로 저장, doGet으로 목록 반환, LockService로 동시 저장 충돌 방지, 응답은 JSON\n- index.html: fetch로 호출, POST의 Content-Type은 text/plain;charset=utf-8, 맨 위 SHEET_URL 상수 한 줄로 주소 관리\n- 제출 중에는 버튼 잠그기, 실패하면 다시 보내기 버튼\n- 마지막에 처음 쓰는 교사를 위한 순서 설명: 시트 만들기 → Apps Script에 붙여넣기 → 웹 앱 배포(실행: 나, 액세스: 모든 사용자) → 주소를 SHEET_URL에 넣기 → GitHub Pages\n- 모든 화면 문구는 한국어, 휴대폰에서 쓰기 좋게, 완성도 있게"}, {"c": "수업용", "t": "퀴즈 + 점수 순위표", "w": "풀고 나면 내 점수가 저장되고 반 전체 순위표가 뜹니다", "s": "구글 시트에 저장되는 [과목·단원] 퀴즈 웹앱을 만들어줘.\n10문항을 풀면 점수가 저장되고, 반 전체 순위표를 볼 수 있게.\n앱스스크립트(Code.gs)와 화면(index.html) 코드를 따로 주고, 배포하는 방법도 순서대로 알려줘.\n수업에서 바로 쓸 수 있을 만큼 완성도 있게, 세련된 디자인으로 만들어줘.", "p": "구글 시트에 저장되는 [고1 정보 - 인공지능] 퀴즈 웹앱을 만들어줘.\n[학생 화면]\n- 학번과 닉네임 입력 → 객관식 10문항(문항은 네가 만들어 코드 배열에 넣기, 해설 포함)\n- 문항당 20초 타이머, 끝나면 점수·걸린 시간·틀린 문항 해설\n- 결과 자동 저장 후 순위표 보기\n[순위표] 주소 끝 #rank\n- 점수 높은 순, 같으면 시간 짧은 순, 상위 10명은 닉네임만 표시(학번 숨김), 10초마다 갱신\n[시트 열] 제출시각, 학번, 닉네임, 점수, 걸린시간, 틀린문항\n\n[만드는 방식]\n- 파일 두 개로 나눠줘: Code.gs(구글 시트에 붙일 앱스스크립트), index.html(GitHub Pages에 올릴 화면)\n- Code.gs: 시트 탭이 없으면 만들고 첫 줄 열 제목 자동 생성, doPost로 저장, doGet으로 목록 반환, LockService로 동시 저장 충돌 방지, 응답은 JSON\n- index.html: fetch로 호출, POST의 Content-Type은 text/plain;charset=utf-8, 맨 위 SHEET_URL 상수 한 줄로 주소 관리\n- 제출 중에는 버튼 잠그기, 실패하면 다시 보내기 버튼\n- 마지막에 처음 쓰는 교사를 위한 순서 설명: 시트 만들기 → Apps Script에 붙여넣기 → 웹 앱 배포(실행: 나, 액세스: 모든 사용자) → 주소를 SHEET_URL에 넣기 → GitHub Pages\n- 모든 화면 문구는 한국어, 휴대폰에서 쓰기 좋게, 완성도 있게"}, {"c": "업무용", "t": "기자재·노트북 대여 신청", "w": "날짜·교시별로 남은 수량이 보이고, 겹치면 신청이 막힙니다", "s": "구글 시트에 저장되는 노트북 대여 신청 웹앱을 만들어줘.\n교사가 날짜·교시·수량을 신청하고, 이미 예약된 시간은 확인할 수 있게.\n앱스스크립트(Code.gs)와 화면(index.html) 코드를 따로 주고, 배포하는 방법도 순서대로 알려줘.\n수업에서 바로 쓸 수 있을 만큼 완성도 있게, 세련된 디자인으로 만들어줘.", "p": "구글 시트에 저장되는 학교 노트북 대여 신청 웹앱을 만들어줘.\n[신청 화면]\n- 신청자, 날짜, 교시(1~7, 여러 개 선택), 수량, 사용 장소 입력\n- 전체 보유 30대 기준으로 교시별 남은 수량 표시, 넘으면 신청 막기\n- 이번 주 예약 현황을 요일 × 교시 표로 보여주기\n[관리 화면] #admin + 관리자 코드: 신청 취소, 반납 확인 체크\n[시트 열] 신청시각, 신청자, 날짜, 교시, 수량, 장소, 상태\n- 남은 수량 계산과 초과 확인은 Code.gs에서(동시에 신청해도 넘지 않게 LockService)\n\n[만드는 방식]\n- 파일 두 개로 나눠줘: Code.gs(구글 시트에 붙일 앱스스크립트), index.html(GitHub Pages에 올릴 화면)\n- Code.gs: 시트 탭이 없으면 만들고 첫 줄 열 제목 자동 생성, doPost로 저장, doGet으로 목록 반환, LockService로 동시 저장 충돌 방지, 응답은 JSON\n- index.html: fetch로 호출, POST의 Content-Type은 text/plain;charset=utf-8, 맨 위 SHEET_URL 상수 한 줄로 주소 관리\n- 제출 중에는 버튼 잠그기, 실패하면 다시 보내기 버튼\n- 마지막에 처음 쓰는 교사를 위한 순서 설명: 시트 만들기 → Apps Script에 붙여넣기 → 웹 앱 배포(실행: 나, 액세스: 모든 사용자) → 주소를 SHEET_URL에 넣기 → GitHub Pages\n- 모든 화면 문구는 한국어, 휴대폰에서 쓰기 좋게, 완성도 있게"}, {"c": "학생전달용", "t": "방과후·동아리 선착순 신청", "w": "정원이 차면 자동 마감되고, 신청 확인도 학번으로 바로", "s": "구글 시트에 저장되는 방과후 강좌 선착순 신청 웹앱을 만들어줘.\n강좌마다 정원이 있고, 정원이 차면 자동으로 마감되게.\n앱스스크립트(Code.gs)와 화면(index.html) 코드를 따로 주고, 배포하는 방법도 순서대로 알려줘.\n수업에서 바로 쓸 수 있을 만큼 완성도 있게, 세련된 디자인으로 만들어줘.", "p": "구글 시트에 저장되는 방과후 강좌 선착순 신청 웹앱을 만들어줘.\n[학생 화면]\n- 강좌 카드(강좌명, 요일, 강사, 정원, 남은 자리) — 강좌 목록은 코드 맨 위 배열에서 교사가 수정\n- 학번·이름 입력 후 신청, 한 학생은 최대 2강좌, 같은 강좌 중복 신청 막기\n- 정원이 차면 카드에 \"마감\" 표시, 신청 시작 시각 전에는 버튼 잠금\n- [내 신청 확인] 학번으로 조회, 신청 취소 가능\n[시트 열] 신청시각, 학번, 이름, 강좌\n- 정원 확인과 중복 검사는 Code.gs에서 LockService로(동시에 눌러도 초과 없음)\n\n[만드는 방식]\n- 파일 두 개로 나눠줘: Code.gs(구글 시트에 붙일 앱스스크립트), index.html(GitHub Pages에 올릴 화면)\n- Code.gs: 시트 탭이 없으면 만들고 첫 줄 열 제목 자동 생성, doPost로 저장, doGet으로 목록 반환, LockService로 동시 저장 충돌 방지, 응답은 JSON\n- index.html: fetch로 호출, POST의 Content-Type은 text/plain;charset=utf-8, 맨 위 SHEET_URL 상수 한 줄로 주소 관리\n- 제출 중에는 버튼 잠그기, 실패하면 다시 보내기 버튼\n- 마지막에 처음 쓰는 교사를 위한 순서 설명: 시트 만들기 → Apps Script에 붙여넣기 → 웹 앱 배포(실행: 나, 액세스: 모든 사용자) → 주소를 SHEET_URL에 넣기 → GitHub Pages\n- 모든 화면 문구는 한국어, 휴대폰에서 쓰기 좋게, 완성도 있게"}];
+const EXAPP="<!DOCTYPE html>\n<html lang=\"ko\">\n<head>\n<meta charset=\"utf-8\">\n<meta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n<title>수업 마무리 출구카드<\/title>\n<style>\nbody{margin:0;font-family:system-ui,\"Malgun Gothic\",sans-serif;background:#e6eff9;color:#13284d;display:flex;justify-content:center;padding:24px 16px}\n.card{background:#fff;max-width:440px;width:100%;border-radius:20px;padding:24px;box-shadow:0 10px 30px #13284d22}\nh1{font-size:24px;margin:0 0 4px}\np.sub{color:#45597a;margin:0 0 18px}\nlabel{display:block;font-weight:700;margin:14px 0 6px}\ninput,textarea{width:100%;box-sizing:border-box;font:inherit;font-size:16px;padding:12px;border:1px solid #c3d6ee;border-radius:12px;background:#f4f8fd}\ntextarea{min-height:70px;resize:vertical}\n.lv{display:flex;gap:8px}\n.lv button{flex:1;font-size:18px;padding:10px 0;border-radius:12px;border:1px solid #c3d6ee;background:#f4f8fd;cursor:pointer}\n.lv button.on{background:#2a8a44;color:#fff;border-color:#2a8a44}\n#send{width:100%;margin-top:20px;padding:14px;font-size:18px;font-weight:700;border:0;border-radius:14px;background:#2a8a44;color:#fff;cursor:pointer}\n#send:disabled{opacity:.5}\n#msg{margin-top:12px;font-weight:700;text-align:center;min-height:1.4em}\n.done{text-align:center;font-size:20px;line-height:1.6}\n<\/style>\n<\/head>\n<body>\n<div class=\"card\" id=\"app\">\n  <h1>오늘 수업 출구카드<\/h1>\n  <p class=\"sub\">1분이면 끝나요. 솔직하게 적어 주세요.<\/p>\n  <label for=\"sid\">학번 (5자리)<\/label>\n  <input id=\"sid\" inputmode=\"numeric\" maxlength=\"5\" placeholder=\"10203\">\n  <label for=\"learn\">오늘 배운 것 한 줄<\/label>\n  <textarea id=\"learn\"><\/textarea>\n  <label for=\"hard\">어려웠던 점·질문<\/label>\n  <textarea id=\"hard\" placeholder=\"없으면 비워도 돼요\"><\/textarea>\n  <label>이해도<\/label>\n  <div class=\"lv\" id=\"lv\"><\/div>\n  <button id=\"send\">제출하기<\/button>\n  <p id=\"msg\"><\/p>\n<\/div>\n<script>\nconst SHEET_URL = '여기에_웹앱_주소_붙여넣기';  // ← 앱스스크립트 웹 앱 주소 (…/exec)\nconst SHEET_NAME = '출구카드';                   // ← 기록될 시트 탭 이름 (반·차시별로 바꿔도 됨)\n\nlet level = 0;\nconst lv = document.getElementById('lv');\nconst msg = document.getElementById('msg');\nconst send = document.getElementById('send');\n\nlv.innerHTML = [1, 2, 3, 4, 5].map(n => `<button type=\"button\" data-n=\"${n}\">${n}<\/button>`).join('');\nlv.onclick = e => {\n  const b = e.target.closest('button');\n  if (!b) return;\n  level = +b.dataset.n;\n  lv.querySelectorAll('button').forEach(x => x.classList.toggle('on', +x.dataset.n <= level));\n};\n\nsend.onclick = async () => {\n  const sid = document.getElementById('sid').value.trim();\n  const learn = document.getElementById('learn').value.trim();\n  const hard = document.getElementById('hard').value.trim();\n  if (!/^\\d{5}$/.test(sid)) { msg.textContent = '학번 5자리를 입력해 주세요'; return; }\n  if (!learn) { msg.textContent = '오늘 배운 것을 한 줄 적어 주세요'; return; }\n  if (!level) { msg.textContent = '이해도를 골라 주세요'; return; }\n\n  send.disabled = true;               // 중복 제출 막기\n  msg.textContent = '보내는 중…';\n  try {\n    const r = await fetch(SHEET_URL, {\n      method: 'POST',\n      headers: { 'Content-Type': 'text/plain;charset=utf-8' },   // 앱스스크립트용 필수 설정\n      body: JSON.stringify({ sheet: SHEET_NAME, 학번: sid, 배운것: learn, 어려운점: hard, 이해도: level })\n    });\n    const j = await r.json();\n    if (!j.ok) throw new Error(j.error);\n    document.getElementById('app').innerHTML = '<p class=\"done\"><b>제출 완료!<\/b><br>오늘도 수고했어요.<\/p>';\n  } catch (err) {\n    msg.textContent = '제출 실패: 잠시 후 다시 눌러 주세요';\n    send.disabled = false;\n  }\n};\n<\/script>\n<\/body>\n<\/html>";
+const CFX="=AND(ISNUMBER($E2), $E2<=2)";
+const AIX="아래는 고1 [과목] 수업 출구카드의 \"어려웠던 점\" 응답이야.\n1) 자주 나온 어려움을 3가지로 묶고 각각 몇 명인지 세어줘\n2) 각 어려움에 대해 다음 수업 첫 5분에 쓸 짧은 설명과 확인 질문 1개씩 만들어줘\n\n[응답 붙여넣기]";
+const GSTR=[["제출해도 반응 없음, Failed to fetch", "Content-Type이 text/plain이 아니거나 캔버스 미리보기 안에서 실행", "프롬프트에 “Content-Type은 text/plain;charset=utf-8” 명시, GitHub Pages 주소에서 시험"], ["응답으로 로그인 화면·권한 오류", "액세스 권한이 “모든 사용자”가 아님", "배포 관리 → 수정 → 액세스: 모든 사용자 → 새 버전 배포"], ["코드를 고쳤는데 그대로", "기존 배포 버전이 계속 실행됨", "배포 관리 → 연필(수정) → 버전: 새 버전 → 배포 (주소는 그대로)"], ["{\"ok\":false} 오류 메시지", "보낸 내용이 JSON이 아님", "오류 문장을 캔버스에 붙여넣고 “이 오류를 고쳐줘”"], ["성공인데 시트에 안 보임", "다른 탭에 기록됨", "시트 아래 탭 목록에서 sheet 이름(예: 출구카드) 탭 확인"], ["주소가 /dev로 끝남", "테스트용 주소를 복사함", "배포 관리에서 /exec로 끝나는 웹 앱 URL 복사"]];
 const CK={
 canvas:['간단형 프롬프트로 첫 앱 만들기','새 대화에서 세밀형으로 같은 앱 만들어 비교하기','한 줄 수정 프롬프트로 1회 이상 고치기','마음에 드는 코드를 index.html로 저장'],
 prd:['만든 앱의 PRD 받기','AI가 임의로 정한 값 1개 찾기','prd.md로 같은 폴더에 저장'],
 github:['GitHub 가입·저장소 생성','index.html·prd.md·README.md 업로드','Pages 켜고 내 주소 열어 보기'],
 studio:['Build에서 실습 1 앱 생성','작은 수정 1회 요청','(선택) 실습 2 AI 앱 생성'],
 vercel:['AI 스튜디오에서 GitHub 동기화','Vercel에서 Import·Deploy','vercel.app 주소 열어 보기']};
-const EX={record:['시트에 기록 수집기 코드 붙여넣고 웹 앱 배포','캔버스 앱에 제출 기능 추가','GitHub Pages 주소에서 제출해 시트에 한 줄 확인']};
+const EX={record:['기록 수집기 배포하고 권한 승인 통과','연결 테스트로 시트에 한 줄 확인','출구카드 앱을 GitHub Pages에 올려 제출해 보기','조건부 서식으로 이해도 낮은 학생 표시','간단형 프롬프트로 앱스스크립트 웹앱 통째로 만들기','세밀형으로 다시 만들어 비교하기']};
 const box=(t,w,p,tags)=>`<div class="card">${tags||''}<h3>${esc(t)}</h3>${w?`<p class="wow">${esc(w)}</p>`:''}<div class="pbox"><button class="cp" type="button">복사</button><pre>${esc(p)}</pre></div></div>`;
 const plain=p=>`<div class="pbox"><button class="cp" type="button">복사</button><pre>${esc(p)}</pre></div>`;
 const gal=document.getElementById('gal');
@@ -810,6 +929,13 @@ document.getElementById('gsP').innerHTML=plain(GS);
 document.getElementById('jsP').innerHTML=plain(JSX);
 document.getElementById('subP').innerHTML=SUB.map(x=>box('제출 기능 · '+x[0],'',x[1])).join('');
 document.getElementById('useP').innerHTML=USE.map(x=>box(x[0],x[1],x[2])).join('');
+document.getElementById('exP').innerHTML=box('출구카드 완성 코드 · index.html','SHEET_URL 한 줄만 바꾸면 바로 사용',EXAPP);
+document.getElementById('cfP').innerHTML=plain(CFX);
+const asbox=(x,i)=>`<div class="card"><span class="tag">${esc(x.c)}</span><h3>${esc(x.t)}</h3><p class="wow">${esc(x.w)}</p><div class="seg" role="group" aria-label="프롬프트 수준"><button type="button" aria-pressed="true" data-v="s">간단형</button><button type="button" aria-pressed="false" data-v="p">세밀형</button></div><p class="lvnote">간단형으로 먼저 만들어 보세요.</p><div class="pbox"><button class="cp" type="button">복사</button><pre data-i="${i}">${esc(x.s)}</pre></div></div>`;
+const asP=document.getElementById('asP');asP.innerHTML=AS.map(asbox).join('');
+asP.addEventListener('click',e=>{const b=e.target.closest('.seg button');if(!b)return;const card=b.closest('.card');card.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));const pre=card.querySelector('pre');pre.textContent=AS[pre.dataset.i][b.dataset.v];card.querySelector('.lvnote').textContent=b.dataset.v==='s'?'간단형으로 먼저 만들어 보세요.':'간단형과 비교해 보세요. 화면별 기능, 시트 열, 기술 조건을 내가 정해 준 것이 차이입니다.'});
+document.getElementById('aiP').innerHTML=plain(AIX);
+document.getElementById('gsTr').innerHTML=GSTR.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
 document.getElementById('tr').innerHTML=TR.map(r=>`<tr>${r.map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('');
 const done=(btn)=>{const o=btn.textContent;btn.textContent='복사됨';btn.classList.add('ok');setTimeout(()=>{btn.textContent=o;btn.classList.remove('ok')},1400)};
 const fallback=(el,btn)=>{const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r);btn.textContent='Ctrl+C';};
@@ -894,6 +1020,26 @@ document.querySelectorAll('.check input').forEach(i=>i.checked=false);
 [0,1,2].forEach(showA);prog();showWho();setSync('off','미연결');
 loginMode(false);openLogin()});
 showWho();if(st.name)sync();
+/* 6단계 연결 테스트·출구카드 데모 */
+const tUrl=document.getElementById('tUrl'),tOut=document.getElementById('tOut');
+tUrl.value=st.tUrl||'';
+const okUrl=()=>{const u=tUrl.value.trim();if(!/^https:\/\/script\.google\.com\/.+\/exec$/.test(u)){tOut.textContent='…/exec 로 끝나는 웹 앱 URL을 넣어 주세요.';return ''}st.tUrl=u;try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}dMode();return u};
+const show=p=>p.then(r=>r.text()).then(t=>{tOut.textContent=t.length>400?t.slice(0,400)+'…':t;try{const j=JSON.parse(t);if(j.ok)tOut.textContent+='\n\n성공! '+(j.msg?'주소가 정상입니다. 이제 테스트 기록을 보내 보세요.':'시트의 연결테스트 탭을 확인하세요.')}catch(e){tOut.textContent+='\n\nJSON이 아닌 응답입니다. 액세스 권한(모든 사용자)을 확인하세요.'}}).catch(()=>{tOut.textContent='연결 실패: 이 화면(Claude 미리보기)에서는 외부 연결이 막혀 있습니다. GitHub Pages에 올린 연수 페이지에서 다시 시도하세요.'});
+document.getElementById('tGet').addEventListener('click',()=>{const u=okUrl();if(!u)return;tOut.textContent='확인 중…';show(fetch(u))});
+document.getElementById('tPost').addEventListener('click',()=>{const u=okUrl();if(!u)return;tOut.textContent='보내는 중…';show(fetch(u,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({sheet:'연결테스트',보낸곳:'연수 페이지',보낸사람:st.name||'',메모:'연결 확인'})}))});
+const dMode=()=>{document.getElementById('dMode').textContent=st.tUrl?'실제 전송 모드':'예시 모드'};dMode();
+let dl=0;const dLv=document.getElementById('dLv'),dMsg=document.getElementById('dMsg'),dSend=document.getElementById('dSend');
+dLv.innerHTML=[1,2,3,4,5].map(n=>`<button type="button" data-n="${n}">${n}</button>`).join('');
+dLv.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;dl=+b.dataset.n;dLv.querySelectorAll('button').forEach(x=>x.classList.toggle('on',+x.dataset.n<=dl))});
+dSend.addEventListener('click',()=>{const sid=document.getElementById('dSid').value.trim(),learn=document.getElementById('dLearn').value.trim(),hard=document.getElementById('dHard').value.trim();
+if(!/^\d{5}$/.test(sid)){dMsg.textContent='학번 5자리를 입력해 주세요';return}
+if(!learn){dMsg.textContent='오늘 배운 것을 한 줄 적어 주세요';return}
+if(!dl){dMsg.textContent='이해도를 골라 주세요';return}
+const addRow=()=>{const d=new Date();const tr=document.createElement('tr');tr.className='new';[`${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')} ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`,sid,learn,hard,String(dl)].forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if(i===4&&dl<=2)td.className='lowr';tr.appendChild(td)});document.getElementById('dRows').appendChild(tr);
+['dSid','dLearn','dHard'].forEach(id=>document.getElementById(id).value='');dl=0;dLv.querySelectorAll('button').forEach(x=>x.classList.remove('on'))};
+if(!st.tUrl){addRow();dMsg.textContent='예시 시트에 추가했어요 (실제 전송 아님)';return}
+dSend.disabled=true;dMsg.textContent='보내는 중…';
+fetch(st.tUrl,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({sheet:'출구카드',학번:sid,배운것:learn,어려운점:hard,이해도:dl})}).then(r=>r.json()).then(j=>{if(!j.ok)throw 0;addRow();dMsg.textContent='제출 완료! 내 시트의 출구카드 탭을 확인하세요'}).catch(()=>{dMsg.textContent='전송 실패: GitHub Pages 주소에서 시도하거나 2단계 연결 테스트를 먼저 하세요'}).finally(()=>{dSend.disabled=false})});
 /* 강사용 현황판 */
 const tb=document.getElementById('dtb'),dmsg=document.getElementById('dmsg');
 const NAMES=['1 캔버스','2 PRD','3 GitHub','4 AI 스튜디오','5 Vercel'],SK=Object.keys(CK);
