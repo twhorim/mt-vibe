@@ -403,10 +403,11 @@ section.dark .sub,section.dark .note{color:#a9c3e6}
 <p class="sub">AI 스튜디오 프로젝트는 여러 파일을 하나로 묶는 <b>빌드</b> 과정을 거쳐야 웹페이지가 됩니다. GitHub Pages는 빌드를 해 주지 않고, Vercel은 저장소를 연결하면 빌드와 배포를 자동으로 해 줍니다. 한 번 연결하면 이후에는 GitHub에 올리기만 해도 자동으로 다시 배포됩니다.</p>
 <div class="grid2">
 <div>
+<a class="join" href="https://twhorim.github.io/vercel/" target="_blank" rel="noopener"><span><b>아직 Vercel 계정이 없나요?</b>GitHub 계정으로 가입하고 연결하는 12단계(가입 → GitHub 연결 → 이메일 확인)를 따라 할 수 있습니다. 무료 Hobby 요금제로 충분해요.</span><em>가입 안내 열기 →</em></a>
 <h3>배포 순서</h3>
 <ol class="steps">
 <li>AI 스튜디오 오른쪽 위 <b>GitHub</b> 아이콘(또는 내보내기 메뉴) → GitHub 계정 연결 → 새 저장소 이름 입력 → 커밋</li>
-<li>vercel.com → <b>Sign Up</b> → <b>Continue with GitHub</b> (개인용 Hobby 요금제는 무료)</li>
+<li>vercel.com → <b>Sign Up</b> → <b>Continue with GitHub</b> (개인용 Hobby 요금제는 무료). 처음이라면 위의 <a href="https://twhorim.github.io/vercel/" target="_blank" rel="noopener">가입 안내</a>를 따라 하세요</li>
 <li><b>Add New…</b> → <b>Project</b> → 방금 만든 저장소 옆 <b>Import</b></li>
 <li><b>Framework Preset</b>이 <code>Vite</code>인지 확인. Build Command <code>npm run build</code>, Output <code>dist</code></li>
 <li>(실습 2만) <b>Environment Variables</b>에 이름 <code>GEMINI_API_KEY</code>, 값은 AI 스튜디오의 Get API key에서 복사한 키</li>
